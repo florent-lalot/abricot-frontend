@@ -1,26 +1,40 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
-
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
+  /* Marque */
+  --color-brand-main: #ff8b42;
+  --color-brand-dark: #d3590b;
+  --color-brand-light: #ffe8d9;
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+  /* Neutres */
+  --color-grey-50: #f9fafb;
+  --color-grey-100: #f3f4f6;
+  --color-grey-200: #e5e7eb;
+  --color-grey-400: #9ca3af;
+  --color-grey-600: #6b7280;
+  --color-grey-800: #1f1f1f;
+  --color-grey-950: #0f0f0f;
+
+  /* Système */
+  --color-error: #ef4444;
+  --color-error-light: #ffe0e0;
+  --color-success: #27ae60;
+  --color-success-light: #f1fff7;
+  --color-warning: #e08d00;
+  --color-warning-light: #fff0d7;
+  --color-info: #3b82f6;
+  --color-info-light: #e0ecff;
+
+  /* Polices */
+  --font-sans: var(--font-inter), sans-serif;
+  --font-heading: var(--font-manrope), sans-serif;
+
+  /* Plus petite taille du design system (10 px) */
+  --text-2xs: 0.625rem;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background: var(--color-white);
+  color: var(--color-grey-950);
+  font-family: var(--font-sans);
 }
