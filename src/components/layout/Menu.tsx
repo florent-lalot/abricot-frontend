@@ -1,5 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
+import AccountLink from "@/components/layout/AccountLink";
 import MenuLink from "@/components/layout/MenuLink";
 import { getCurrentUser, getInitials } from "@/lib/user";
 
@@ -30,13 +31,7 @@ export default async function Menu() {
             icon="/icon-projects.svg"
           />
         </nav>
-        <Link
-          href="/account"
-          aria-label="Mon compte"
-          className="bg-brand-light text-grey-950 hover:bg-brand-text focus-visible:bg-brand-text flex h-[65px] w-[65px] items-center justify-center rounded-full text-sm transition-colors hover:text-white focus-visible:text-white"
-        >
-          {getInitials(user)}
-        </Link>
+        <AccountLink initials={getInitials(user)} />
       </div>
     </header>
   );
