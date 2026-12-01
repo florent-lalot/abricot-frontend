@@ -1,3 +1,4 @@
+import { cache } from "react";
 import { redirect } from "next/navigation";
 import { authFetch } from "@/lib/api";
 
@@ -6,7 +7,7 @@ export type User = {
   name: string | null;
 };
 
-export async function getCurrentUser(): Promise<User> {
+export const getCurrentUser = cache(async (): Promise<User> => {
   let response: Response;
   try {
     response = await authFetch("/auth/profile");
@@ -23,4 +24,17 @@ export async function getCurrentUser(): Promise<User> {
 
   const result = await response.json();
   return result.data.user;
+});
+
+export function getInitials(user: User): string {
+  const words = (user.name ?? "").trim().split(/\s+/).filter(Boolean);
+
+  if (words.length === 0) {
+    return user.email.charAt(0).toUpperCase();
+  }
+
+  return words
+    .slice(0, 2)
+    .map((word) => word.charAt(0).toUpperCase())
+    .join("");
 }

@@ -1,8 +1,11 @@
 import Image from "next/image";
 import Link from "next/link";
 import MenuLink from "@/components/layout/MenuLink";
+import { getCurrentUser, getInitials } from "@/lib/user";
 
-export default function Menu() {
+export default async function Menu() {
+  const user = await getCurrentUser();
+
   return (
     <header className="bg-white">
       <div className="flex h-[94px] items-center justify-between px-6 lg:px-[100px]">
@@ -32,7 +35,7 @@ export default function Menu() {
           aria-label="Mon compte"
           className="bg-brand-light text-grey-950 hover:bg-brand-text focus-visible:bg-brand-text flex h-[65px] w-[65px] items-center justify-center rounded-full text-sm transition-colors hover:text-white focus-visible:text-white"
         >
-          AD
+          {getInitials(user)}
         </Link>
       </div>
     </header>

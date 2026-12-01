@@ -19,6 +19,7 @@ async function setSessionCookie(token: string) {
     secure: process.env.NODE_ENV === "production",
     sameSite: "lax",
     path: "/",
+    maxAge: 60 * 60 * 24 * 7,
   });
 }
 
@@ -89,4 +90,10 @@ export async function register(
   const result = await response.json();
   await setSessionCookie(result.data.token);
   redirect("/dashboard");
+}
+
+export async function logout() {
+  const cookieStore = await cookies();
+  cookieStore.delete("token");
+  redirect("/login");
 }
