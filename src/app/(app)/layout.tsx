@@ -6,7 +6,7 @@ export default function AppLayout({ children }: { children: ReactNode }) {
   return (
     <>
       <Menu />
-      <main className="flex-1">{children}</main>
+      <main className="bg-grey-50 flex-1">{children}</main>
       <Footer />
     </>
   );

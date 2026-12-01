@@ -4,6 +4,7 @@ type FieldProps = {
   type?: string;
   autoComplete?: string;
   required?: boolean;
+  requiredMark?: boolean;
   hint?: string;
   defaultValue?: string;
   error?: string;
@@ -15,6 +16,7 @@ export default function Field({
   type = "text",
   autoComplete,
   required,
+  requiredMark,
   hint,
   defaultValue,
   error,
@@ -28,6 +30,7 @@ export default function Field({
     <div className="flex flex-col gap-2">
       <label htmlFor={id} className="text-sm">
         {label}
+        {requiredMark && <span aria-hidden="true">*</span>}
       </label>
       <input
         id={id}
