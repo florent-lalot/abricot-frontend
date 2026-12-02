@@ -1,6 +1,7 @@
 import Link from "next/link";
 import EditProjectButton from "@/components/projects/EditProjectButton";
 import ProjectContributors from "@/components/projects/ProjectContributors";
+import CreateTaskButton from "@/components/tasks/CreateTaskButton";
 import TaskCard from "@/components/tasks/TaskCard";
 import { getProject } from "@/lib/projects";
 import { getTasks } from "@/lib/tasks";
@@ -17,7 +18,7 @@ export default async function ProjectPage({
 
   return (
     <div className="mx-auto flex max-w-[1440px] flex-col gap-8 px-6 py-12 lg:px-[100px]">
-      <header className="relative flex items-start gap-4">
+      <header className="relative flex flex-wrap items-start gap-4">
         <Link
           href="/projects"
           aria-label="Retour aux projets"
@@ -37,7 +38,7 @@ export default async function ProjectPage({
             <path d="M14 8H2M7 3L2 8l5 5" />
           </svg>
         </Link>
-        <div>
+        <div className="min-w-0 flex-1">
           <div className="flex flex-wrap items-baseline gap-4">
             <h1 className="font-heading text-2xl font-semibold">
               {project.name}
@@ -53,6 +54,10 @@ export default async function ProjectPage({
           </div>
           <p className="text-grey-600 mt-1">{project.description}</p>
         </div>
+        <CreateTaskButton
+          projectId={project.id}
+          people={[project.owner, ...project.members.map((m) => m.user)]}
+        />
       </header>
 
       <ProjectContributors owner={project.owner} members={project.members} />
