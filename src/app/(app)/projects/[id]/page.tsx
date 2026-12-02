@@ -16,6 +16,8 @@ export default async function ProjectPage({
   const { id } = await params;
   const [project, tasks] = await Promise.all([getProject(id), getTasks(id)]);
 
+  const people = [project.owner, ...project.members.map((m) => m.user)];
+
   return (
     <div className="mx-auto flex max-w-[1440px] flex-col gap-8 px-6 py-12 lg:px-[100px]">
       <header className="relative flex flex-wrap items-start gap-4">
@@ -54,10 +56,7 @@ export default async function ProjectPage({
           </div>
           <p className="text-grey-600 mt-1">{project.description}</p>
         </div>
-        <CreateTaskButton
-          projectId={project.id}
-          people={[project.owner, ...project.members.map((m) => m.user)]}
-        />
+        <CreateTaskButton projectId={project.id} people={people} />
       </header>
 
       <ProjectContributors owner={project.owner} members={project.members} />
@@ -79,7 +78,7 @@ export default async function ProjectPage({
           <ul className="flex flex-col gap-4 lg:px-10">
             {tasks.map((task) => (
               <li key={task.id}>
-                <TaskCard task={task} />
+                <TaskCard task={task} projectId={project.id} people={people} />
               </li>
             ))}
           </ul>

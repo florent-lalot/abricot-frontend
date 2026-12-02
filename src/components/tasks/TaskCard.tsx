@@ -1,16 +1,40 @@
+import TaskMenu from "@/components/tasks/TaskMenu";
 import Avatar from "@/components/ui/Avatar";
 import TaskStatusTag from "@/components/tasks/TaskStatusTag";
 import { formatDate } from "@/lib/format";
+import type { UserSummary } from "@/lib/projects";
 import type { Task } from "@/lib/tasks";
 
-export default function TaskCard({ task }: { task: Task }) {
+export default function TaskCard({
+  task,
+  projectId,
+  people,
+}: {
+  task: Task;
+  projectId: string;
+  people: UserSummary[];
+}) {
   return (
     <article className="border-grey-200 rounded-xl border bg-white">
       <div className="flex flex-col gap-4 p-6">
         <div className="flex flex-col gap-2">
-          <div className="flex flex-wrap items-center gap-3">
-            <h3 className="font-heading font-semibold">{task.title}</h3>
-            <TaskStatusTag status={task.status} />
+          <div className="flex items-start justify-between gap-3">
+            <div className="flex flex-wrap items-center gap-3">
+              <h3 className="font-heading font-semibold">{task.title}</h3>
+              <TaskStatusTag status={task.status} />
+            </div>
+            <TaskMenu
+              projectId={projectId}
+              people={people}
+              task={{
+                id: task.id,
+                title: task.title,
+                description: task.description ?? "",
+                dueDate: task.dueDate?.slice(0, 10) ?? "",
+                status: task.status,
+                assigneeIds: task.assignees.map((a) => a.user.id),
+              }}
+            />
           </div>
           {task.description && (
             <p className="text-grey-600 text-sm">{task.description}</p>
@@ -55,7 +79,7 @@ export default function TaskCard({ task }: { task: Task }) {
         )}
       </div>
 
-      <details className="group border-grey-200 border-t px-6">
+      <details className="group border-grey-200 mx-6 border-t">
         <summary className="flex cursor-pointer list-none items-center justify-between py-4 text-sm [&::-webkit-details-marker]:hidden">
           Commentaires ({task.comments.length})
           <svg

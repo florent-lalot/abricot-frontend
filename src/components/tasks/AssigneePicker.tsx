@@ -3,9 +3,15 @@
 import { useState } from "react";
 import type { UserSummary } from "@/lib/projects";
 
-export default function AssigneePicker({ people }: { people: UserSummary[] }) {
+export default function AssigneePicker({
+  people,
+  initial = [],
+}: {
+  people: UserSummary[];
+  initial?: string[];
+}) {
   const [open, setOpen] = useState(false);
-  const [selected, setSelected] = useState<string[]>([]);
+  const [selected, setSelected] = useState<string[]>(initial);
 
   const label =
     selected.length === 0
