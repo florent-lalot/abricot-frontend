@@ -1,4 +1,5 @@
 import Link from "next/link";
+import EditProjectButton from "@/components/projects/EditProjectButton";
 import ProjectContributors from "@/components/projects/ProjectContributors";
 import TaskCard from "@/components/tasks/TaskCard";
 import { getProject } from "@/lib/projects";
@@ -37,9 +38,19 @@ export default async function ProjectPage({
           </svg>
         </Link>
         <div>
-          <h1 className="font-heading text-2xl font-semibold">
-            {project.name}
-          </h1>
+          <div className="flex flex-wrap items-baseline gap-4">
+            <h1 className="font-heading text-2xl font-semibold">
+              {project.name}
+            </h1>
+            {project.userRole === "ADMIN" && (
+              <EditProjectButton
+                projectId={project.id}
+                name={project.name}
+                description={project.description ?? ""}
+                members={project.members.map((m) => m.user)}
+              />
+            )}
+          </div>
           <p className="text-grey-600 mt-1">{project.description}</p>
         </div>
       </header>

@@ -24,7 +24,9 @@ export default function ProjectCard({
             {name}
           </Link>
         </h2>
-        <p className="text-grey-600 line-clamp-2 text-sm">{description}</p>
+        <p className="text-grey-600 line-clamp-2 min-h-[2lh] text-sm">
+          {description}
+        </p>
       </div>
 
       <div className="flex flex-col gap-2">

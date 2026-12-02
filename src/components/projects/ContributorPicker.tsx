@@ -8,7 +8,55 @@ function displayName(user: UserSummary) {
   return user.name ?? user.email;
 }
 
-export default function ContributorPicker() {
+function Chip({
+  user,
+  tone,
+  onRemove,
+  email = false,
+}: {
+  user: UserSummary;
+  tone: "grey" | "brand";
+  onRemove: () => void;
+  email?: boolean;
+}) {
+  return (
+    <li
+      className={`flex items-center gap-2 rounded-full py-1 pr-1 pl-3 text-sm ${
+        tone === "brand" ? "bg-brand-light" : "bg-grey-200"
+      }`}
+    >
+      {displayName(user)}
+      <button
+        type="button"
+        onClick={onRemove}
+        aria-label={`Retirer ${displayName(user)}`}
+        className="flex h-6 w-6 items-center justify-center rounded-full hover:bg-white"
+      >
+        <svg
+          width="10"
+          height="10"
+          viewBox="0 0 14 14"
+          fill="none"
+          stroke="currentColor"
+          strokeWidth="2"
+          strokeLinecap="round"
+          aria-hidden="true"
+        >
+          <path d="M1 1l12 12M13 1L1 13" />
+        </svg>
+      </button>
+      {email && <input type="hidden" name="contributors" value={user.email} />}
+    </li>
+  );
+}
+
+export default function ContributorPicker({
+  members = [],
+}: {
+  members?: UserSummary[];
+}) {
+  const [kept, setKept] = useState<UserSummary[]>(members);
+  const [removed, setRemoved] = useState<UserSummary[]>([]);
   const [query, setQuery] = useState("");
   const [results, setResults] = useState<UserSummary[]>([]);
   const [selected, setSelected] = useState<UserSummary[]>([]);
@@ -35,13 +83,22 @@ export default function ContributorPicker() {
   }, [query]);
 
   const available = searching
-    ? results.filter((user) => !selected.some((s) => s.id === user.id))
+    ? results.filter(
+        (user) =>
+          !selected.some((s) => s.id === user.id) &&
+          !kept.some((k) => k.id === user.id),
+      )
     : [];
 
   function add(user: UserSummary) {
     setSelected((current) => [...current, user]);
     setQuery("");
     setResults([]);
+  }
+
+  function removeMember(user: UserSummary) {
+    setKept((current) => current.filter((k) => k.id !== user.id));
+    setRemoved((current) => [...current, user]);
   }
 
   function remove(user: UserSummary) {
@@ -91,41 +148,33 @@ export default function ContributorPicker() {
         </ul>
       )}
 
-      {selected.length > 0 && (
+      {(kept.length > 0 || selected.length > 0) && (
         <ul
-          aria-label="Contributeurs sélectionnés"
+          aria-label="Contributeurs du projet"
           className="flex flex-wrap gap-2"
         >
-          {selected.map((user) => (
-            <li
+          {kept.map((user) => (
+            <Chip
               key={user.id}
-              className="bg-brand-light flex items-center gap-2 rounded-full py-1 pr-1 pl-3 text-sm"
-            >
-              {displayName(user)}
-              <button
-                type="button"
-                onClick={() => remove(user)}
-                aria-label={`Retirer ${displayName(user)}`}
-                className="flex h-6 w-6 items-center justify-center rounded-full hover:bg-white"
-              >
-                <svg
-                  width="10"
-                  height="10"
-                  viewBox="0 0 14 14"
-                  fill="none"
-                  stroke="currentColor"
-                  strokeWidth="2"
-                  strokeLinecap="round"
-                  aria-hidden="true"
-                >
-                  <path d="M1 1l12 12M13 1L1 13" />
-                </svg>
-              </button>
-              <input type="hidden" name="contributors" value={user.email} />
-            </li>
+              user={user}
+              tone="grey"
+              onRemove={() => removeMember(user)}
+            />
+          ))}
+          {selected.map((user) => (
+            <Chip
+              key={user.id}
+              user={user}
+              tone="brand"
+              onRemove={() => remove(user)}
+              email
+            />
           ))}
         </ul>
       )}
+      {removed.map((user) => (
+        <input key={user.id} type="hidden" name="remove" value={user.id} />
+      ))}
     </div>
   );
 }
