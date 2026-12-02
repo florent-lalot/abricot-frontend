@@ -1,20 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
-import type { ProjectWithProgress, UserSummary } from "@/lib/projects";
-import { getInitials } from "@/lib/user";
-
-function Avatar({ user, owner }: { user: UserSummary; owner?: boolean }) {
-  return (
-    <span
-      className={`text-2xs text-grey-950 flex h-6 w-6 items-center justify-center rounded-full ${
-        owner ? "bg-brand-light" : "bg-grey-200"
-      }`}
-    >
-      <span aria-hidden="true">{getInitials(user)}</span>
-      <span className="sr-only">{user.name ?? user.email}</span>
-    </span>
-  );
-}
+import Avatar from "@/components/ui/Avatar";
+import type { ProjectWithProgress } from "@/lib/projects";
 
 export default function ProjectCard({
   project,
@@ -70,14 +57,14 @@ export default function ProjectCard({
         </p>
         <ul className="flex items-center gap-1">
           <li className="flex items-center gap-1">
-            <Avatar user={owner} owner />
+            <Avatar user={owner} tone="brand" srName />
             <span className="bg-brand-light text-brand-text rounded-full px-3 py-1 text-sm">
               Propriétaire
             </span>
           </li>
           {members.map((member, index) => (
             <li key={member.id} className={index > 0 ? "-ml-2" : ""}>
-              <Avatar user={member.user} />
+              <Avatar user={member.user} srName />
             </li>
           ))}
         </ul>

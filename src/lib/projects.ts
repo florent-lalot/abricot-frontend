@@ -1,4 +1,4 @@
-import { redirect } from "next/navigation";
+import { notFound, redirect } from "next/navigation";
 import { authFetch } from "@/lib/api";
 
 export type UserSummary = {
@@ -76,4 +76,26 @@ export async function getProjectsWithProgress(): Promise<
       };
     }),
   );
+}
+
+export async function getProject(id: string): Promise<Project> {
+  let response: Response;
+  try {
+    response = await authFetch(`/projects/${id}`);
+  } catch {
+    throw new Error("Service indisponible, réessayez plus tard.");
+  }
+
+  if (response.status === 401) {
+    redirect("/logout");
+  }
+  if (response.status === 403 || response.status === 404) {
+    notFound();
+  }
+  if (!response.ok) {
+    throw new Error("Impossible de charger le projet.");
+  }
+
+  const result = await response.json();
+  return result.data.project;
 }
