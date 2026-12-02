@@ -37,6 +37,7 @@ type TaskFormProps = {
   initial?: TaskFormInitial;
   submitLabel: string;
   pendingLabel: string;
+  buttonWidth?: string;
   onSuccess: () => void;
 };
 
@@ -46,6 +47,7 @@ export default function TaskForm({
   initial,
   submitLabel,
   pendingLabel,
+  buttonWidth = "w-fit px-6",
   onSuccess,
 }: TaskFormProps) {
   const [state, formAction, pending] = useActionState(action, undefined);
@@ -118,7 +120,7 @@ export default function TaskForm({
       <button
         type="submit"
         disabled={pending}
-        className="bg-grey-800 hover:bg-grey-950 mt-4 h-[50px] w-fit rounded-[10px] px-6 text-white transition-colors disabled:opacity-60"
+        className={`bg-grey-800 hover:bg-grey-950 mt-4 h-[50px] ${buttonWidth} rounded-[10px] text-white transition-colors disabled:opacity-60`}
       >
         {pending ? pendingLabel : submitLabel}
       </button>

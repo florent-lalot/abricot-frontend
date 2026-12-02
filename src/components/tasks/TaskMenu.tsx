@@ -112,6 +112,7 @@ export default function TaskMenu({ projectId, task, people }: TaskMenuProps) {
           initial={task}
           submitLabel="Enregistrer"
           pendingLabel="Enregistrement…"
+          buttonWidth="w-[240px] text-base"
           onSuccess={() => setEditOpen(false)}
         />
       </Modal>

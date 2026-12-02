@@ -34,7 +34,7 @@ function SeeLink({ task }: { task: AssignedTask }) {
   return (
     <Link
       href={`/projects/${task.project.id}`}
-      className="bg-grey-800 hover:bg-grey-950 flex h-9 w-[86px] items-center justify-center rounded-[10px] text-sm text-white transition-colors"
+      className="bg-grey-800 hover:bg-grey-950 flex h-[46px] w-[110px] items-center justify-center rounded-[10px] text-base text-white transition-colors"
     >
       Voir<span className="sr-only"> la tâche {task.title}</span>
     </Link>
@@ -50,8 +50,8 @@ export default function DashboardTaskCard({
 }) {
   if (variant === "kanban") {
     return (
-      <article className="border-grey-200 flex flex-col gap-4 rounded-xl border bg-white p-6">
-        <div className="flex flex-col gap-1">
+      <article className="border-grey-200 flex flex-col gap-6 rounded-xl border bg-white px-6 py-7">
+        <div className="flex flex-col gap-2">
           <div className="flex flex-wrap items-center justify-between gap-2">
             <h3 className="font-heading font-semibold">{task.title}</h3>
             <TaskStatusTag status={task.status} />
@@ -71,9 +71,9 @@ export default function DashboardTaskCard({
   }
 
   return (
-    <article className="border-grey-200 flex justify-between gap-4 rounded-xl border bg-white p-6 lg:px-7">
-      <div className="flex min-w-0 flex-col gap-4">
-        <div className="flex flex-col gap-1">
+    <article className="border-grey-200 flex justify-between gap-4 rounded-xl border bg-white px-6 py-7 lg:px-7">
+      <div className="flex min-w-0 flex-col gap-6">
+        <div className="flex flex-col gap-2">
           <h3 className="font-heading font-semibold">{task.title}</h3>
           {task.description && (
             <p className="text-grey-600 line-clamp-2 text-xs">
@@ -83,7 +83,7 @@ export default function DashboardTaskCard({
         </div>
         <Meta task={task} />
       </div>
-      <div className="flex shrink-0 flex-col items-end justify-between gap-4">
+      <div className="flex shrink-0 flex-col items-end justify-between gap-8">
         <TaskStatusTag status={task.status} />
         <SeeLink task={task} />
       </div>

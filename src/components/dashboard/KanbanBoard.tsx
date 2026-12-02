@@ -22,7 +22,7 @@ export default function KanbanBoard({ tasks }: { tasks: AssignedTask[] }) {
           >
             <h2
               id={titleId}
-              className="font-heading flex items-center gap-3 text-sm"
+              className="font-heading flex items-center gap-3 text-sm font-bold"
             >
               {column.title}
               <span className="bg-grey-200 rounded-full px-2.5 py-0.5 text-xs">

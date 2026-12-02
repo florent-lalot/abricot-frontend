@@ -60,7 +60,7 @@ function EditProjectForm({
       <button
         type="submit"
         disabled={pending}
-        className="bg-grey-800 hover:bg-grey-950 mt-4 h-[50px] w-fit rounded-[10px] px-6 text-white transition-colors disabled:opacity-60"
+        className="bg-grey-800 hover:bg-grey-950 mt-4 h-[50px] w-[181px] rounded-[10px] px-6 text-base text-white transition-colors disabled:opacity-60"
       >
         {pending ? "Enregistrement…" : "Enregistrer"}
       </button>

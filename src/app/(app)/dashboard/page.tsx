@@ -43,23 +43,25 @@ export default async function DashboardPage({
         <CreateProjectButton />
       </header>
 
-      <ViewToggle
-        label="Affichage des tâches"
-        items={[
-          {
-            href: "/dashboard",
-            label: "Liste",
-            icon: <ListIcon />,
-            active: !isKanban,
-          },
-          {
-            href: "/dashboard?vue=kanban",
-            label: "Kanban",
-            icon: <CalendarIcon />,
-            active: isKanban,
-          },
-        ]}
-      />
+      <div className="mt-6">
+        <ViewToggle
+          label="Affichage des tâches"
+          items={[
+            {
+              href: "/dashboard",
+              label: "Liste",
+              icon: <ListIcon />,
+              active: !isKanban,
+            },
+            {
+              href: "/dashboard?vue=kanban",
+              label: "Kanban",
+              icon: <CalendarIcon />,
+              active: isKanban,
+            },
+          ]}
+        />
+      </div>
 
       {isKanban ? (
         <KanbanBoard tasks={tasks} />
