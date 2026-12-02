@@ -29,7 +29,10 @@ const PRIORITY_WEIGHT: Record<TaskPriority, number> = {
   LOW: 1,
 };
 
-function compareTasks(a: Task, b: Task) {
+export function compareTasks(
+  a: Pick<Task, "priority" | "dueDate">,
+  b: Pick<Task, "priority" | "dueDate">,
+) {
   const byPriority = PRIORITY_WEIGHT[b.priority] - PRIORITY_WEIGHT[a.priority];
   if (byPriority !== 0) return byPriority;
 
