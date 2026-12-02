@@ -119,7 +119,7 @@ export default function ContributorPicker({
           if (event.key === "Enter") event.preventDefault();
         }}
         autoComplete="off"
-        placeholder="Rechercher un collaborateur (2 lettres minimum)"
+        placeholder="Rechercher un collaborateur"
         aria-describedby="contributor-status"
         className="border-grey-200 placeholder:text-grey-600 h-[50px] rounded-lg border bg-white px-4 placeholder:text-sm"
       />

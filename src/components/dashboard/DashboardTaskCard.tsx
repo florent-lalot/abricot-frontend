@@ -71,7 +71,7 @@ export default function DashboardTaskCard({
   }
 
   return (
-    <article className="border-grey-200 flex justify-between gap-4 rounded-xl border bg-white px-6 py-7 lg:px-7">
+    <article className="border-grey-200 flex flex-col gap-6 rounded-xl border bg-white px-6 py-7 sm:flex-row sm:justify-between sm:gap-4 lg:px-7">
       <div className="flex min-w-0 flex-col gap-6">
         <div className="flex flex-col gap-2">
           <h3 className="font-heading font-semibold">{task.title}</h3>
@@ -83,7 +83,7 @@ export default function DashboardTaskCard({
         </div>
         <Meta task={task} />
       </div>
-      <div className="flex shrink-0 flex-col items-end justify-between gap-8">
+      <div className="flex shrink-0 items-center justify-between gap-4 sm:flex-col sm:items-end sm:gap-8">
         <TaskStatusTag status={task.status} />
         <SeeLink task={task} />
       </div>

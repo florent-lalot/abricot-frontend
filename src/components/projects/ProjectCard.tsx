@@ -14,7 +14,7 @@ export default function ProjectCard({
     totalTasks === 0 ? 0 : Math.round((doneTasks / totalTasks) * 100);
 
   return (
-    <article className="border-grey-200 relative flex h-full flex-col gap-14 rounded-xl border bg-white p-6 transition-shadow focus-within:shadow-md hover:shadow-md">
+    <article className="border-grey-200 relative flex h-full flex-col gap-8 rounded-xl border bg-white p-6 transition-shadow focus-within:shadow-md hover:shadow-md sm:gap-14">
       <div className="flex flex-col gap-2">
         <h2 className="font-heading text-lg font-semibold">
           <Link

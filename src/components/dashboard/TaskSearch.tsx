@@ -22,7 +22,7 @@ export default function TaskSearch() {
   }
 
   return (
-    <div className="relative">
+    <div className="relative w-full sm:w-auto">
       <label htmlFor="task-search" className="sr-only">
         Rechercher une tâche
       </label>

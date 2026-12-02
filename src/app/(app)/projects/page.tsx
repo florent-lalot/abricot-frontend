@@ -9,7 +9,7 @@ export default async function ProjectsPage() {
 
   return (
     <div className="mx-auto max-w-[1440px] px-6 py-12 lg:px-[137px]">
-      <header className="mb-10 flex items-end justify-between gap-4">
+      <header className="mb-10 flex flex-wrap items-end justify-between gap-4">
         <div>
           <h1 className="font-heading text-2xl font-semibold">Mes projets</h1>
           <p className="mt-2">Gérez vos projets</p>

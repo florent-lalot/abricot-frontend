@@ -18,7 +18,7 @@ export default function MenuLink({ href, label, icon }: MenuLinkProps) {
     <Link
       href={href}
       aria-current={isActive ? "page" : undefined}
-      className={`group hover:bg-grey-950 flex h-[78px] min-w-[248px] items-center justify-center gap-3 rounded-[10px] text-base transition-colors hover:text-white ${
+      className={`group hover:bg-grey-950 flex h-12 items-center justify-center gap-3 rounded-[10px] px-4 text-base transition-colors hover:text-white sm:h-16 sm:min-w-[140px] lg:h-[78px] lg:min-w-[248px] ${
         isActive ? "bg-grey-950 text-white" : "text-brand-text"
       }`}
     >
@@ -31,7 +31,7 @@ export default function MenuLink({ href, label, icon }: MenuLinkProps) {
           isActive ? "brightness-0 invert" : ""
         }`}
       />
-      {label}
+      <span className="sr-only sm:not-sr-only">{label}</span>
     </Link>
   );
 }

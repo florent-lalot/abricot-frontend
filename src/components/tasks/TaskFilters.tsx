@@ -36,7 +36,7 @@ export default function TaskFilters() {
   return (
     <div className="flex flex-wrap gap-3">
       <div
-        className="relative sm:w-[148px]"
+        className="relative w-full sm:w-[148px]"
         onKeyDown={(event) => {
           if (event.key === "Escape") setOpen(false);
         }}
@@ -116,7 +116,7 @@ export default function TaskFilters() {
         )}
       </div>
 
-      <div className="relative">
+      <div className="relative w-full sm:w-auto">
         <label htmlFor="filter-search" className="sr-only">
           Rechercher une tâche
         </label>

@@ -12,7 +12,7 @@ export default function CreateProjectButton() {
       <button
         type="button"
         onClick={() => setOpen(true)}
-        className="bg-grey-800 hover:bg-grey-950 h-[50px] rounded-[10px] px-6 text-white transition-colors"
+        className="bg-grey-800 hover:bg-grey-950 h-[50px] rounded-[10px] px-6 whitespace-nowrap text-white transition-colors"
       >
         + Créer un projet
       </button>
