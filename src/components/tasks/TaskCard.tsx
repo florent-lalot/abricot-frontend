@@ -1,3 +1,4 @@
+import CommentForm from "@/components/tasks/CommentForm";
 import TaskMenu from "@/components/tasks/TaskMenu";
 import Avatar from "@/components/ui/Avatar";
 import TaskStatusTag from "@/components/tasks/TaskStatusTag";
@@ -122,6 +123,7 @@ export default function TaskCard({
             ))}
           </ul>
         )}
+        <CommentForm projectId={projectId} taskId={task.id} />
       </details>
     </article>
   );
