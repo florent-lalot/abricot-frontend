@@ -56,7 +56,7 @@ export default function TaskMenu({ projectId, task, people }: TaskMenuProps) {
         aria-expanded={menuOpen}
         aria-label={`Actions pour la tâche ${task.title}`}
         onClick={() => setMenuOpen((value) => !value)}
-        className="border-grey-200 hover:bg-grey-100 relative z-10 flex h-[50px] w-[50px] items-center justify-center rounded-[10px] border bg-white"
+        className="border-grey-200 hover:bg-grey-100 relative z-10 flex h-11 w-11 items-center justify-center rounded-[10px] border bg-white"
       >
         <svg
           width="16"

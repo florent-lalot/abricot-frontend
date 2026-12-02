@@ -2,6 +2,7 @@ import Link from "next/link";
 import EditProjectButton from "@/components/projects/EditProjectButton";
 import ProjectContributors from "@/components/projects/ProjectContributors";
 import CreateTaskButton from "@/components/tasks/CreateTaskButton";
+import TaskFilters from "@/components/tasks/TaskFilters";
 import TaskCard from "@/components/tasks/TaskCard";
 import { getProject } from "@/lib/projects";
 import { getTasks } from "@/lib/tasks";
@@ -10,11 +11,24 @@ export const metadata = { title: "Projet – Abricot" };
 
 export default async function ProjectPage({
   params,
+  searchParams,
 }: {
   params: Promise<{ id: string }>;
+  searchParams: Promise<{ status?: string; q?: string }>;
 }) {
   const { id } = await params;
+  const { status, q } = await searchParams;
   const [project, tasks] = await Promise.all([getProject(id), getTasks(id)]);
+
+  const search = q?.trim().toLowerCase() ?? "";
+  const visibleTasks = tasks.filter(
+    (task) =>
+      (!status || task.status === status) &&
+      (!search ||
+        task.title.toLowerCase().includes(search) ||
+        (task.description ?? "").toLowerCase().includes(search)),
+  );
+  const isFiltered = Boolean(status || search);
 
   const people = [project.owner, ...project.members.map((m) => m.user)];
 
@@ -63,20 +77,27 @@ export default async function ProjectPage({
 
       <section
         aria-labelledby="tasks-title"
-        className="border-grey-200 rounded-xl border bg-white p-6 lg:px-[59px] lg:py-10"
+        className="border-grey-200 rounded-xl border bg-white p-6 lg:px-11 lg:py-10"
       >
-        <div className="mb-8">
-          <h2 id="tasks-title" className="font-heading text-lg font-semibold">
-            Tâches
-          </h2>
-          <p className="text-grey-600 text-sm">Par ordre de priorité</p>
+        <div className="mb-8 flex flex-wrap items-center justify-between gap-4">
+          <div>
+            <h2 id="tasks-title" className="font-heading text-lg font-semibold">
+              Tâches
+            </h2>
+            <p className="text-grey-600 text-sm">Par ordre de priorité</p>
+          </div>
+          <TaskFilters />
         </div>
 
-        {tasks.length === 0 ? (
-          <p>Aucune tâche pour le moment.</p>
+        {visibleTasks.length === 0 ? (
+          <p role="status">
+            {isFiltered
+              ? "Aucune tâche ne correspond à votre recherche."
+              : "Aucune tâche pour le moment."}
+          </p>
         ) : (
-          <ul className="flex flex-col gap-4 lg:px-10">
-            {tasks.map((task) => (
+          <ul className="flex flex-col gap-4 lg:px-8">
+            {visibleTasks.map((task) => (
               <li key={task.id}>
                 <TaskCard task={task} projectId={project.id} people={people} />
               </li>
