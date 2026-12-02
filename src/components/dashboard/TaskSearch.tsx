@@ -37,7 +37,7 @@ export default function TaskSearch() {
           clearTimeout(timer.current);
           timer.current = setTimeout(() => update(value), 300);
         }}
-        className="border-grey-200 placeholder:text-grey-600 h-[50px] w-full rounded-[10px] border bg-white pr-10 pl-6 text-xs placeholder:text-xs sm:w-[250px]"
+        className="border-grey-200 placeholder:text-grey-600 h-[60px] w-full rounded-[10px] border bg-white pr-10 pl-6 text-sm placeholder:text-sm sm:w-[324px]"
       />
       <svg
         width="16"

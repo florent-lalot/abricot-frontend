@@ -36,7 +36,7 @@ export default function TaskFilters() {
   return (
     <div className="flex flex-wrap gap-3">
       <div
-        className="relative sm:w-[140px]"
+        className="relative sm:w-[148px]"
         onKeyDown={(event) => {
           if (event.key === "Escape") setOpen(false);
         }}
@@ -52,7 +52,7 @@ export default function TaskFilters() {
           aria-controls="filter-status-list"
           aria-label={`Filtrer par statut : ${selectedLabel}`}
           onClick={() => setOpen((value) => !value)}
-          className={`border-grey-200 flex h-[50px] w-full items-center justify-between rounded-[10px] border bg-white pr-4 pl-6 text-xs ${
+          className={`border-grey-200 flex h-[60px] w-full items-center justify-between rounded-[10px] border bg-white pr-4 pl-6 text-sm ${
             status ? "text-grey-950" : "text-grey-600"
           }`}
         >
@@ -131,7 +131,7 @@ export default function TaskFilters() {
             clearTimeout(timer.current);
             timer.current = setTimeout(() => update("q", value), 300);
           }}
-          className="border-grey-200 placeholder:text-grey-600 h-[50px] w-full rounded-[10px] border bg-white pr-10 pl-6 text-xs placeholder:text-xs sm:w-[215px]"
+          className="border-grey-200 placeholder:text-grey-600 h-[60px] w-full rounded-[10px] border bg-white pr-10 pl-6 text-sm placeholder:text-sm sm:w-[276px]"
         />
         <svg
           width="16"

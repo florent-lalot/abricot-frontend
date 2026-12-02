@@ -25,7 +25,7 @@ export default function ViewToggle({
             <Link
               href={item.href}
               aria-current={item.active ? "page" : undefined}
-              className={`text-brand-text flex h-10 items-center gap-2 rounded-lg px-4 text-xs transition-colors ${
+              className={`text-brand-text flex h-11 items-center gap-2 rounded-lg px-5 text-sm transition-colors ${
                 item.active ? "bg-brand-light" : "hover:bg-brand-light bg-white"
               }`}
             >

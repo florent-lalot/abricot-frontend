@@ -2,8 +2,10 @@ import Link from "next/link";
 import EditProjectButton from "@/components/projects/EditProjectButton";
 import ProjectContributors from "@/components/projects/ProjectContributors";
 import CreateTaskButton from "@/components/tasks/CreateTaskButton";
+import ProjectCalendar from "@/components/tasks/ProjectCalendar";
 import TaskFilters from "@/components/tasks/TaskFilters";
 import TaskCard from "@/components/tasks/TaskCard";
+import ViewToggle, { CalendarIcon, ListIcon } from "@/components/ui/ViewToggle";
 import { getProject } from "@/lib/projects";
 import { getTasks } from "@/lib/tasks";
 
@@ -14,10 +16,15 @@ export default async function ProjectPage({
   searchParams,
 }: {
   params: Promise<{ id: string }>;
-  searchParams: Promise<{ status?: string; q?: string }>;
+  searchParams: Promise<{
+    status?: string;
+    q?: string;
+    vue?: string;
+    mois?: string;
+  }>;
 }) {
   const { id } = await params;
-  const { status, q } = await searchParams;
+  const { status, q, vue, mois } = await searchParams;
   const [project, tasks] = await Promise.all([getProject(id), getTasks(id)]);
 
   const search = q?.trim().toLowerCase() ?? "";
@@ -29,6 +36,22 @@ export default async function ProjectPage({
         (task.description ?? "").toLowerCase().includes(search)),
   );
   const isFiltered = Boolean(status || search);
+
+  const isCalendar = vue === "calendrier";
+  const currentMonth = new Date().toISOString().slice(0, 7);
+  const month =
+    mois && /^\d{4}-(0[1-9]|1[0-2])$/.test(mois) ? mois : currentMonth;
+
+  function hrefWith(extra: Record<string, string | undefined>) {
+    const params = new URLSearchParams();
+    if (status) params.set("status", status);
+    if (q) params.set("q", q);
+    for (const [key, value] of Object.entries(extra)) {
+      if (value) params.set(key, value);
+    }
+    const query = params.toString();
+    return query ? `/projects/${id}?${query}` : `/projects/${id}`;
+  }
 
   const people = [project.owner, ...project.members.map((m) => m.user)];
 
@@ -86,10 +109,37 @@ export default async function ProjectPage({
             </h2>
             <p className="text-grey-600 text-sm">Par ordre de priorité</p>
           </div>
-          <TaskFilters />
+          <div className="flex flex-wrap items-center gap-3">
+            <ViewToggle
+              label="Affichage des tâches"
+              items={[
+                {
+                  href: hrefWith({}),
+                  label: "Liste",
+                  icon: <ListIcon />,
+                  active: !isCalendar,
+                },
+                {
+                  href: hrefWith({ vue: "calendrier" }),
+                  label: "Calendrier",
+                  icon: <CalendarIcon />,
+                  active: isCalendar,
+                },
+              ]}
+            />
+            <TaskFilters />
+          </div>
         </div>
 
-        {visibleTasks.length === 0 ? (
+        {isCalendar ? (
+          <ProjectCalendar
+            tasks={visibleTasks}
+            month={month}
+            hrefForMonth={(target) =>
+              hrefWith({ vue: "calendrier", mois: target })
+            }
+          />
+        ) : visibleTasks.length === 0 ? (
           <p role="status">
             {isFiltered
               ? "Aucune tâche ne correspond à votre recherche."
