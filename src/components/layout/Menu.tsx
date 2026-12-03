@@ -2,7 +2,8 @@ import Image from "next/image";
 import Link from "next/link";
 import AccountLink from "@/components/layout/AccountLink";
 import MenuLink from "@/components/layout/MenuLink";
-import { getCurrentUser, getInitials } from "@/lib/user";
+import { getInitials } from "@/lib/initials";
+import { getCurrentUser } from "@/lib/user";
 
 export default async function Menu() {
   const user = await getCurrentUser();

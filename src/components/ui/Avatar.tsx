@@ -1,5 +1,5 @@
 import type { UserSummary } from "@/lib/projects";
-import { getInitials } from "@/lib/user";
+import { getInitials } from "@/lib/initials";
 
 type AvatarProps = {
   user: UserSummary;

@@ -1,4 +1,5 @@
 import Link from "next/link";
+import AiTaskButton from "@/components/ai/AiTaskButton";
 import EditProjectButton from "@/components/projects/EditProjectButton";
 import ProjectContributors from "@/components/projects/ProjectContributors";
 import CreateTaskButton from "@/components/tasks/CreateTaskButton";
@@ -93,7 +94,10 @@ export default async function ProjectPage({
           </div>
           <p className="text-grey-600 mt-1">{project.description}</p>
         </div>
-        <CreateTaskButton projectId={project.id} people={people} />
+        <div className="flex flex-wrap gap-3">
+          <CreateTaskButton projectId={project.id} people={people} />
+          <AiTaskButton projectId={project.id} people={people} />
+        </div>
       </header>
 
       <ProjectContributors owner={project.owner} members={project.members} />
