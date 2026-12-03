@@ -13,6 +13,11 @@ export function displayName(user: UserSummary) {
   return user.name ?? user.email;
 }
 
+/*
+ * Étape 1 du RAG : la base de connaissances de l'IA est le projet lui-même.
+ * Chaque morceau d'information devient un Document texte, que LlamaIndex
+ * transformera ensuite en vecteur pour pouvoir le retrouver par son sens.
+ */
 function projectToDocument(project: Project): Document {
   const team = [
     `${displayName(project.owner)} (propriétaire)`,
@@ -33,6 +38,7 @@ function projectToDocument(project: Project): Document {
 }
 
 function taskToDocument(task: Task): Document {
+  // Texte en français naturel : c'est ce que le modèle comprend le mieux.
   const assignees = task.assignees.map((a) => displayName(a.user));
 
   const lines = [
@@ -40,6 +46,7 @@ function taskToDocument(task: Task): Document {
     `Description : ${task.description || "aucune description"}`,
     `Statut : ${STATUS_LABELS[task.status]}`,
     `Priorité : ${PRIORITY_LABELS[task.priority]}`,
+    // AAAA-MM-JJ : même format que celui que l'IA doit renvoyer.
     `Échéance : ${task.dueDate ? task.dueDate.slice(0, 10) : "aucune"}`,
     `Assignée à : ${assignees.length > 0 ? assignees.join(", ") : "personne"}`,
   ];

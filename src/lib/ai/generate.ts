@@ -6,6 +6,7 @@ import { AIError } from "./errors";
 import { buildIndex, retrieveContext } from "./rag";
 import { parseGeneratedTasks, type GeneratedTask } from "./schema";
 
+// Les assignés sont donnés à l'IA par leur nom (pas par leur id) : elle les manipule mieux ainsi.
 function describeCurrentTasks(current: GeneratedTask[], people: UserSummary[]) {
   const nameById = new Map(people.map((user) => [user.id, displayName(user)]));
 
@@ -24,6 +25,9 @@ function describeCurrentTasks(current: GeneratedTask[], people: UserSummary[]) {
   );
 }
 
+// Le prompt fixe le rôle, la date du jour (pour des échéances futures), l'équipe
+// (pour n'assigner que des membres réels), le contexte retrouvé par le RAG et
+// le format de sortie exact. En affinement, la liste actuelle est ajoutée.
 function buildSystemPrompt(
   people: UserSummary[],
   context: string[],
@@ -63,6 +67,7 @@ function buildSystemPrompt(
   ].join("\n");
 }
 
+// Classe les erreurs de l'API Mistral pour afficher un message adapté à l'utilisateur.
 function toAIError(error: unknown): AIError {
   if (error instanceof AIError) return error;
 
@@ -80,6 +85,7 @@ export async function generateTasks(
   tasks: Task[],
   current: GeneratedTask[] = [],
 ): Promise<GeneratedTask[]> {
+  // Propriétaire + membres, sans doublon : ce sont les seules personnes assignables.
   const people = [
     ...new Map(
       [project.owner, ...project.members.map((m) => m.user)].map((u) => [
@@ -114,5 +120,6 @@ export async function generateTasks(
     throw toAIError(error);
   }
 
+  // La réponse de l'IA n'est jamais utilisée telle quelle : on la valide d'abord.
   return parseGeneratedTasks(raw, people);
 }

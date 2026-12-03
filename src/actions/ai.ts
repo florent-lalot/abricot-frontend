@@ -37,6 +37,7 @@ export async function generateTasksAction(
   ]);
 
   try {
+    // Les arguments d'une Server Action viennent du navigateur : on les nettoie avant de les mettre dans le prompt.
     const previous = (Array.isArray(current) ? current : [])
       .slice(0, MAX_SAVED_TASKS)
       .filter((task) => typeof task?.title === "string")
@@ -75,6 +76,7 @@ export async function createGeneratedTasks(
     return { created: 0, failed: [] };
   }
 
+  // Création une par une : on sait précisément lesquelles ont échoué, pour ne les reproposer qu'elles.
   const toSave = tasks.slice(0, MAX_SAVED_TASKS);
   const failed: number[] = [];
   let created = 0;

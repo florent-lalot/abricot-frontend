@@ -43,11 +43,13 @@ export default function AiTaskPanel({
   const [editingKey, setEditingKey] = useState<number | null>(null);
   const [generating, startGenerate] = useTransition();
   const [saving, startSave] = useTransition();
+  // Clé stable par tâche : l'index changerait à chaque suppression et mélangerait modification et suppression.
   const keyCounter = useRef(0);
 
   const busy = generating || saving;
   const hasTasks = tasks.length > 0;
 
+  // Le titre de la fenêtre (« Vos tâches… ») dépend de la présence d'une liste.
   useEffect(() => {
     onTasksChange(hasTasks);
   }, [hasTasks, onTasksChange]);

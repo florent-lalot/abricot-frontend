@@ -22,10 +22,14 @@ function isValidDate(value: string) {
   );
 }
 
+// Une IA peut se tromper (JSON entouré de texte, priorité inventée, assigné
+// inconnu). On nettoie donc sa réponse selon les règles du backend avant de
+// l'afficher : un défaut est corrigé ou ignoré, jamais transmis tel quel.
 export function parseGeneratedTasks(
   raw: string,
   people: UserSummary[],
 ): GeneratedTask[] {
+  // Le modèle ajoute parfois du texte ou des balises autour du JSON : on isole l'objet.
   const start = raw.indexOf("{");
   const end = raw.lastIndexOf("}");
   if (start === -1 || end <= start) {

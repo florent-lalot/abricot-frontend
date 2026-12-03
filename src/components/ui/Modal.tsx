@@ -31,7 +31,8 @@ export default function Modal({
   return (
     <dialog
       ref={dialogRef}
-      aria-labelledby={titleId}
+      // Le titre n'existe que lorsque la fenêtre est ouverte : sinon la référence ARIA serait cassée.
+      aria-labelledby={open ? titleId : undefined}
       onClose={onClose}
       onClick={(event) => {
         if (event.target === event.currentTarget) onClose();
