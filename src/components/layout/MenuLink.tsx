@@ -27,7 +27,7 @@ export default function MenuLink({ href, label, icon }: MenuLinkProps) {
         alt=""
         width={24}
         height={24}
-        className={`group-hover:brightness-0 group-hover:invert ${
+        className={`h-6 w-6 shrink-0 group-hover:brightness-0 group-hover:invert ${
           isActive ? "brightness-0 invert" : ""
         }`}
       />
